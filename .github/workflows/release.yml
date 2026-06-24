@@ -15,7 +15,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: docker/setup-buildx-action@v4
@@ -39,7 +39,7 @@ jobs:
     needs: ["build"]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: make npm.install
 
       - uses: actions/download-artifact@v8
@@ -63,7 +63,7 @@ jobs:
         registry: ["docker.io", "ghcr.io"]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Parse Docker image name from Git repository name
         id: image
